@@ -1,0 +1,648 @@
+@media(min-width: 1200px){
+	header ul.main-nav_ li:hover .dropdowns{
+		display: block;
+	}
+}
+@media(min-width: 1600px){
+	:root{
+		--font-19px: 16px;
+		--font-56px: 56px;
+		--font-40px: 40px;
+		--font-30px: 30px;
+		--font-29px: 29px;
+		--font-21px: 21px;
+		--font-32px: 32px;
+		--font-22px: 22px;
+		--font-26px: 24px;
+		--font-63px: 63px;
+	}
+	.highlights .content .highlights-card img{
+		width: 48px;
+	}
+	.video ul.slick-dots li button{
+		width: 20px;
+		height: 20px;
+	}
+}
+@media(min-width: 1800px){
+	:root{
+		--font-19px: 19px;
+	}
+}
+@media(max-width: 1699px){
+	.commitment-sustainability .content .detail .card{
+/*		padding: 8% 3%;*/
+		padding: 4% 3%;
+		align-items: flex-start;
+	}
+}
+@media(max-width: 1599px){
+	.home_banner .content h1:before{
+		width: 30%;
+	}
+	.commitment-sustainability .content .detail .card{
+		background-size: 192px;
+		min-height: 174px;
+	}
+	.commitment-sustainability .content .detail .card span img{
+		width: 48px;
+	}
+	.commitment-sustainability .content .detail .card span{
+		top: 20px;
+		right: 28px;
+	}
+	.home-contact-us .content .detail .cards_ .card_ img{
+		width: 164px;
+	}
+	.floor-plan .content .detail{
+		column-gap: 3%;
+	}
+	.floor-plan .content .detail .cards_{
+		width: 31.3%;
+		padding: 1% 2%;
+		min-height: 132.37px;
+	}
+	.floor-plan .content .detail .cards_ img.download-icon{
+		width: 32px;
+	}
+	.brochure .content .detail .data img{
+		width: 44px;
+	}
+	.home_banner .content{
+		top: 20%;
+	}
+	.enquire_form .content input{
+		padding: 12px 16px;
+	}
+	.enquire_form .content select{
+		padding: 12px 16px;
+	}
+	.enquire_form .content ._flex button{
+/*		padding: 16px 6%;*/
+		padding:11px 6%;
+/*		margin-top:14px;*/
+	}
+	.highlights .content .highlights-card .body ul li:not(:last-child){
+		margin-bottom: 4px;
+	}
+	.commitment-sustainability .content .detail .card{
+		padding: 3% 3%;
+	}
+}
+@media(max-width: 1399px){
+	/*.commitment-sustainability .content .detail{
+		flex-direction: column;
+		row-gap: 32px;
+	}*/
+	.commitment-sustainability .content .detail .left{
+/*		width: 67%;*/
+		width: 100%;
+	}
+	.commitment-sustainability .content .detail .right{
+/*		width: 33%;*/
+		width: 60%;
+		margin: auto;
+	}
+	.commitment-sustainability .content .detail .right .card{
+		padding: 6% 4%;
+	}
+	.home-contact-us .content .detail .cards_ .card_ img{
+		width: 132px;
+	}
+	.commitment-sustainability .content .detail .card{
+		background-size: 158px;
+		padding: 3% 2%;
+	}
+	.commitment-sustainability .content .detail .card span{
+		top: 12px;
+		right: 22px;
+	}
+	.highlights .content .highlights-card .head .detail{
+		padding-bottom: 16px;
+		padding-top: 4%;
+	}
+	.highlights .content .highlights-card .body{
+		padding: 4% 0 0 0;
+	}
+	.highlights .content .highlights-card .body ul li::marker{
+		font-size: 22px;
+	}
+}
+@media(max-width: 1299px){
+	:root{
+		--font-19px: 12px;
+	}
+}
+@media(max-width: 1200px){
+	:root{
+		--font-19px: 14px;
+		--font-56px: 38px;
+		--font-40px: 26px;
+		--font-30px: 18px;
+		--font-29px: 17px;
+		--font-21px: 15px;
+		--font-32px: 22px;
+		--font-22px: 15px;
+		--font-26px: 17px;
+		--font-63px: 39px;
+	}
+	.main-logo{
+	    position:absolute;
+	    top:23%;
+	    left: 12px;
+	    width:70px;
+	}
+	header ul.main-nav_ li.drop-click > a i{
+		margin-left:10px;
+	}
+	header ul.main-nav_ li:hover > a{
+		color:#fff;
+	}
+	.nav{
+		justify-content: flex-end;
+	}
+	header ul.main-nav_{
+		flex-direction: column;
+	    width: 100%;
+	    position: fixed;
+	    left: 0;
+	    padding: 0;
+	    /*background: var(--pink-color);*/
+	    background: #fff;
+	    height: 100vh;
+	    justify-content: flex-start;
+	    line-height: 2.5;
+/*	    padding-top:10%;*/
+		padding-top:24%;
+	    top: 0;
+	    transition: all .5s linear;
+	    transform: translateX(100%);
+	}
+	header .dropdowns{
+		box-shadow: unset;
+		left: 50%;
+		transform: translate(-50%, 0);
+	}
+	header ul.main-nav_ li > a{
+		text-align: center;
+	}
+	header .dropdowns ul li{
+		width: 100%;
+		text-align: center;
+	}
+	header ul.main-nav_ li.drop-click > a i{
+		display: inline-block;
+	}
+	.hamburger-menu{
+		display: flex;
+/*		position:fixed;*/
+	}
+	.floor-plan .content .detail .cards_{
+		width: 48.5%;
+	}
+	.home-contact-us .content .detail .cards_{
+		flex-direction: column;
+		row-gap: 32px;
+	}
+	.home-contact-us .content .detail .cards_ .card_{
+		width: 100%;
+	}
+	.home-contact-us .content .detail .cards_ .card_ img{
+		margin-right: 32px;
+	}
+	.brochure .content .detail .data img{
+		width: 48px;
+		margin-bottom: 24px;
+	}
+	.commitment-sustainability .content .detail{
+		flex-direction: column;
+		row-gap: 32px;
+	}
+	.commitment-sustainability .content .detail .left{
+		width: 100%;
+	}
+	.commitment-sustainability .content .detail .right{
+		width: 100%;
+	}
+	.commitment-sustainability .content .detail .right .card{
+		padding: 3%;
+	}
+	/*.home_banner .banner_img{
+		filter: opacity(0.6);
+	}*/
+	.home-contact-us .content .detail .cards_ .card_ .data h4{
+		font-size: 20px;
+	}
+	.commitment-sustainability .content .detail .card{
+		width: 100%;
+	}
+}
+@media(max-width: 991px){
+	:root{
+		--font-19px: 16px;
+		--font-56px: 30px;
+		--font-40px: 22px;
+		--font-30px: 16px;
+		--font-29px: 15px;
+		--font-21px: 14px;
+		--font-32px: 20px;
+		--font-22px: 14px;
+		--font-26px: 17px;
+		--font-63px: 32px;
+	}
+	header .dropdowns{
+		position:initial;
+		width:100%;
+		margin:10px 0;
+		transform: none;
+	}
+	header .dropdowns ul{
+		padding:10px 0;
+	}
+	header ul.main-nav_ li:hover .dropdowns{
+		display: none;
+	}
+	header ul li:hover::before{
+		width: 0;
+	}
+	header ul li.active::before{
+		width: 10%;
+	}
+	.home_banner .content h1:before{
+		width: 22%;
+	}
+	.home_banner .content{
+		top: 108px;
+	}
+	.enquire_form .content{
+		padding: 4% 5%;
+	}
+	.highlights .content ._flex{
+		flex-direction: column;
+		row-gap: 32px;
+	}
+	.highlights .content .highlights-card{
+		width: 100%;
+	}
+	.commitment-sustainability .content .detail .left{
+		flex-direction: column;
+	}
+	.commitment-sustainability .content .detail .card{
+		width: 100%;
+	}
+	.highlights .content .highlights-card .body ul li{
+/*		padding-left: 13%;*/
+	}
+	.opportunity .content {
+/*	    padding: 0;*/
+		padding:0 0 25px 0;
+	}
+	.about__us{
+		padding-top: 2%;
+	}
+}
+@media(max-width: 768px){
+	:root{
+		--font-19px: 16px;
+		--font-56px: 26px;
+		--font-40px: 18px;
+		--font-30px: 15px;
+		--font-29px: 14px;
+		--font-21px: 14px;
+		--font-32px: 19px;
+		--font-22px: 14px;
+		--font-26px: 17px;
+		--font-63px: 24px;
+	}
+
+	.main-logo{
+		height:60px;
+	}
+	.main-logo img{
+		height:100%;
+	}
+	.home_banner .content h1:before{
+		width: 29%;
+	}
+	.home_banner{
+		height: 500px;
+	}
+	.home_banner .main{
+		height: 100%;
+	}
+	.home_banner .banner_img{
+		height: 100%;
+		object-fit: cover;
+	}
+	.enquire_about{
+		padding: 4% 0;
+	}
+	.enquire_form .content ._flex{
+		flex-direction: column;
+		row-gap: 32px;
+	}
+	.enquire_form .content .w_50{
+		width: 100%;
+	}
+	.enquire_form .content{
+		padding: 5% 5%;
+	}
+	.enquire_form .content ._flex button{
+		padding: 2.4% 7%;
+	}
+	.enquire_form .content form{
+		row-gap: 3vw;
+	}
+	.opportunity{
+		padding: 8% 0 5%;
+	}
+	.highlights{
+		padding: 0 0 8% 0;
+	}
+	.commitment-sustainability{
+		padding: 0 0 8% 0;
+	}
+	.gallery{
+		padding: 0 0 8% 0;
+	}
+	.location{
+		padding: 0 0 0 0;
+	}
+	.video{
+		padding: 0 0 8% 0;
+	}
+	.floor-plan{
+		padding: 0 0 8% 0;
+	}
+	.brochure{
+		padding: 0 0 8% 0;
+	}
+	.home-contact-us{
+		padding: 0 0 8% 0;
+	}
+	.opportunity .content h2{
+		margin-bottom: 16px;
+	}
+	.commitment-sustainability .content .detail .right .card{
+		padding: 6% 3%;
+	}
+	.commitment-sustainability .content .detail .card{
+		padding: 6% 3%;
+	}
+	.gallery .content .img-main{
+		row-gap: 20px;
+	}
+	.video .content .head h2{
+		padding: 3% 4%;
+	}
+	.floor-plan .content .detail .cards_{
+		width: 100%;
+		padding: 3%;
+	}
+	.floor-plan .content .detail{
+		row-gap: 32px;
+	}
+	.brochure .content .detail{
+		height: 248px;
+	}
+	.brochure .content .detail img.brochure-bg{
+		height: 100%;
+		object-fit: cover;
+	}
+	.brochure .content .detail .data{
+		padding-left: 4%;
+		padding-bottom: 5%;
+		border-top-left-radius:10px;
+		border-bottom-left-radius:10px;
+	}
+	.highlights .content .highlights-card .body ul li::marker{
+		font-size: 20px;
+	}
+	.highlights .content .highlights-card .body ul{
+/*		padding-left: 24px;*/
+	}
+	.highlights .content .highlights-card .body ul li{
+/*		padding-left: 14%;*/
+	}
+	.video ul.slick-dots li button{
+		width: 12px;
+		height: 12px;
+	}
+	.video ul.slick-dots li{
+		margin: 0 6px;
+	}
+	.about__us .about-icons{
+		width: 100%;
+		margin-top: 8%;
+	}
+	.about__us{
+		padding-top: 0;
+	}
+}
+
+@media (max-width:600px){
+	header{
+		padding-top:2%;
+		padding-bottom:2%;
+	}
+	.opportunity-left-btns{
+		justify-content: center;
+	}
+	.enquire-form-img{
+		height:350px;
+	}
+    .opportunity-left{
+    	text-align: center;
+    }
+	.opportunity-left h2 br{
+		display:none;
+	}
+	.detail-iframe{
+		height:225px;
+	}
+    .enquire_form .content ._flex {
+    	gap:8px;
+    }
+    .copyriht_text .content p {
+    	font-size:11px;
+    }
+    .form-grid {
+    	grid-template-columns:1fr;
+    }
+	.banner_tabs_btn{
+		gap: 7px;
+	}
+	.tabs-card-inner{
+		grid-template-columns: 1fr;
+	}
+	.banner_tabs_btn a{
+		font-size:11px;
+	}
+	.opportunity-left-btns a{
+		font-size:11px;
+	}
+	.roi-heading {
+		row-gap:0;
+	}
+	.highlites-icons-sec .details h4{
+		font-size:20px;
+		margin-bottom:20px;
+	}
+}
+
+@media(max-width: 760px){
+	.home_banner .content h2{
+		width: 70%;
+	}
+	.brochure{
+		margin:12% 0 0;
+	}
+
+}
+@media(max-width: 575px){
+	.home-contact-us .content .detail .cards_ .card_{
+		flex-direction: column;
+		align-items: flex-start;
+		padding: 5% 5%;
+	}
+	.floor-plan .content .detail .cards_{
+		min-height: 124.37px;
+		padding: 3% 5%;
+	}
+	.opportunity{
+		padding: 10% 0 7% 0;
+	}
+	.highlights .content h2{
+		margin-bottom: 24px;
+	}
+	.highlights{
+		padding: 10% 0 10% 0;
+	}
+	.commitment-sustainability .content h2{
+		margin-bottom: 24px;
+	}
+	.gallery{
+		padding:4% 0 10% 0;
+	}
+	.gallery .content h2{
+		margin-bottom: 24px;
+	}
+	.location{
+		padding: 0 0 0 0;
+	}
+	.location .content h2{
+		margin-bottom: 24px;
+	}
+	.video{
+		padding: 0 0 10% 0;
+	}
+	.floor-plan .content h2{
+		margin-bottom: 24px;
+	}
+	.floor-plan{
+		padding: 0 0 10% 0;
+	}
+	.brochure .content h2{
+		margin-bottom: 24px;
+	}
+	.brochure{
+		padding: 0 0 10% 0;
+	}
+	.home-contact-us .content h2{
+		margin-bottom: 24px;
+	}
+	.home-contact-us{
+		padding: 0 0 10% 0;
+	}
+	.home_banner .content{
+		top: 88px;
+	}
+	.commitment-sustainability .content .detail .right .card .data h4{
+		width: 46%;
+	}
+	.commitment-sustainability .content .detail .right .card .data p span.new_break{
+		position: unset;
+		display: block!important;
+	}
+	.about__us{
+		padding-top: 0;
+	}
+}
+@media(max-width: 475px){
+	:root {
+	    --font-26px: 18px;
+	    --font-63px: 18px;
+	}
+	.opportunity{
+		padding: 7% 0;
+	}
+	.highlights .content .highlights-card img{
+		width: 46px;
+	}
+	.highlights .content .highlights-card{
+		padding: 8% 0 3% 0;
+	}
+	.commitment-sustainability .content .detail .card{
+		padding: 8% 5%;
+	}
+	.commitment-sustainability .content .detail .right .card{
+		padding: 8% 5%;
+	}
+	.commitment-sustainability .content .detail .card{
+		background-size: 154px;
+	}
+	.commitment-sustainability .content .detail .card span{
+		top: 14px;
+		right: 18px;
+	}
+	/*.gallery .content .img-main .more-img{
+		width: 100%;
+		padding: 1% 0;
+	}*/
+	/*.gallery .content .img-main div.img-5{
+		width: 100%;
+		height: 32px;
+	}*/
+	.gallery .content .img-main div.img-5 img{
+		background: #d71f2e;
+		object-fit: contain;
+	}
+	.gallery .content .img-main div.img-5 img.mob__img{
+		display:block;
+	}
+	.gallery .content .img-main div.img-5 img.desk__img{
+		display: none;
+	}
+	/*.gallery .content .img-main div.img-3{
+		width: 50%;
+	}
+	.gallery .content .img-main div.img-4{
+		width: 47%;
+	}*/
+	.gallery .content .img-main{
+		row-gap: 10px;
+	}
+	.video .content .head h2{
+		padding: 2% 4%;
+	}
+	.home_banner .content{
+		top: 75px;
+	}
+	.about__us .about-icons{
+		flex-direction: column;
+		align-items: flex-start;
+		row-gap: 32px;
+		width: fit-content;
+	}
+	.about__us{
+		padding-top: 0;
+	}
+}
+@media(max-width: 395px){
+	.home_banner .content h2{
+		width: 90%;
+	}
+	:root {
+	    --font-21px: 12px;
+	}
+}

@@ -1,0 +1,24 @@
+@font-face {
+    font-family: 'cobbler-black.otf';
+    src: url('cobbler-black.otf') format('opentype');
+}
+@font-face {
+    font-family: 'cobbler-bold.otf';
+    src: url('cobbler-bold.otf') format('opentype');
+}
+@font-face {
+    font-family: 'cobbler-light.otf';
+    src: url('cobbler-light.otf') format('opentype');
+}
+@font-face {
+    font-family: 'cobbler-medium.otf';
+    src: url('cobbler-medium.otf') format('opentype');
+}
+@font-face {
+    font-family: 'cobbler-regular.otf';
+    src: url('cobbler-regular.otf') format('opentype');
+}
+@font-face {
+    font-family: 'cobbler-semi-bold.otf';
+    src: url('cobbler-semi-bold.otf') format('opentype');
+}

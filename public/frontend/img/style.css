@@ -1,0 +1,128 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+:root{
+    --green-color:#46a29f;
+}
+.headerBg{
+ background-image: linear-gradient(to right, #0b0e13, #082449);
+ }
+ .slick-dots li.slick-active button:before{
+ opacity:0!important;
+ }
+ .slick-dots li button:before{
+ opacity:0!important;
+ }
+ .lora-font{
+ font-family: "Lora", serif;
+ font-optical-sizing: auto;	
+ font-weight: 600;
+ font-style: normal;
+ }
+ html,
+ body{
+ font-optical-sizing: auto;
+ font-style: normal;
+ }
+ .logoSlider .slick-slide {
+ width: 300px !important;
+ }
+ .logoSlider .slick-track {
+ display: flex !important;
+ align-items: center;
+ }
+ .projectSlider .project{
+ position: relative;
+ z-index: 2;
+ }
+ .projectSlider .project:before{
+ position: absolute;
+ content: "";
+ width: 100%;
+ height: 100%;
+ top: -83px;
+ left: -40px;
+ background: white;
+ transform: rotate(20deg) scale(1.8);
+ z-index: -1;
+ }
+ .projectSlider .slick-track {
+ display: flex !important;
+ align-items: center;
+ }
+ .projectSlider .slick-list{
+ overflow: hidden;
+ padding-bottom: 24px;
+ }
+ .projectSlider .slide{
+ display: flex!important;
+ }
+ .projectSlider{
+ position: relative;
+ }
+ .projectSlider .slick-dots{
+ display: flex;
+ justify-content: center;
+ padding-top: 16px;
+ gap: 10px;
+ }
+ .projectSlider .slick-dots li button{
+ background: #fff;
+ width: 12px;
+ height: 12px;
+ border-radius: 50%;
+ }
+ .projectSlider .slick-dots li.slick-active button{
+ background:#000!important;
+ }
+ .projectSlider .slick-prev{
+ left: -40px;
+ }
+ .projectSlider .slick-prev:before,
+ .projectSlider .slick-next:before{
+ font-size: 32px;
+ color: #fff;
+ }
+ .projectSlider .slick-next{
+ right: -40px;
+ }
+ .exploreSlider .slick-track{
+ display: flex!important;
+ align-items: center;
+ gap: 32px;
+ }
+ .exploreSlider .slick-list{
+ overflow: hidden;
+ padding-bottom: 24px;
+ }
+ .exploreSlider{
+ position: relative;
+ }
+ .exploreSlider .slick-dots{
+ display: flex;
+ justify-content: center;
+ padding-top: 16px;
+ gap: 10px;
+ }
+ .exploreSlider .slick-dots li button{
+ background: #fff;
+ width: 12px;
+ height: 12px;
+ border-radius: 50%;
+ }
+ .exploreSlider .slick-dots li.slick-active button{
+ background: #000;
+ }
+ .slick-slider {
+ overflow: visible !important; /* test purpose */
+ }
+ 
+ 
+ /*start media*/
+ @media(max-width: 768px){
+ .projectSlider .slide{
+ flex-direction: column;
+ }
+ }

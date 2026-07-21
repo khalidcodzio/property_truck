@@ -1,0 +1,63 @@
+## Laravel specific files
+/vendor/
+/node_modules/
+/public/storage
+/storage/*.key
+/.env
+/.env.*
+/.idea/
+/.vscode/
+/.phpunit.result.cache
+
+## Composer dependencies
+/vendor/
+composer.lock
+
+## Node dependencies
+/node_modules/
+npm-debug.log
+yarn-error.log
+pnpm-debug.log
+
+## Logs and caches
+/storage/
+/storage/logs/
+/storage/framework/
+/bootstrap/cache/
+
+## IDE and editor files
+*.sublime-workspace
+*.sublime-project
+*.swp
+*.swo
+
+## Deployment related
+/.github/
+/.husky/
+
+## Database
+/database/database.sqlite
+/database/database.sqlite-journal
+
+## Laravel debugbar and telescope
+/storage/debugbar/
+/storage/telescope/
+
+## Misc
+/.DS_Store
+Thumbs.db
+/public/hot
+/public/storage
+/public/mix-manifest.json
+/public/css/app.css
+/public/js/app.js
+/public/js/vendor
+/public/css/vendor
+
+## Laravel 10.10 specific
+/lang/en.json
+/storage/oauth-private.key
+/storage/oauth-public.key
+/storage/framework/testing
+
+/public/media/

@@ -1,0 +1,36 @@
+ALTER TABLE `menu` ADD `data` JSON NULL AFTER `assign`;
+
+ALTER TABLE `menu` CHANGE `assign` `assign` ENUM('header','footer-1', 'footer-3') CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL;
+
+ALTER TABLE `pdf` ADD `page` INT NULL AFTER `pdf`;
+
+9 March 2025
+
+ALTER TABLE `solutions` CHANGE `shortDescription` `shortDescription` VARCHAR(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL;
+
+ALTER TABLE `solution_category` ADD `externalLink` VARCHAR(510) NULL DEFAULT NULL AFTER `slug`;
+
+ALTER TABLE `solution_category` ADD `displayOrder` INT NOT NULL DEFAULT '1' AFTER `homepage`;
+
+ALTER TABLE `solution_category` CHANGE `shortDescription` `shortDescription` VARCHAR(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL;
+
+ALTER TABLE `solution_subcategory` CHANGE `shortDescription` `shortDescription` TEXT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL, CHANGE `description` `description` TEXT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL;
+
+17/March/2025
+
+ALTER TABLE `pdf` CHANGE `pdf` `pdf` INT(11) NULL;
+ALTER TABLE `pdf` ADD `externalLink` VARCHAR(1000) NULL DEFAULT NULL AFTER `pdf`;
+ALTER TABLE `testimonials` ADD `type` ENUM('video','text') NOT NULL DEFAULT 'video' AFTER `admin_id`;
+
+19/March/2025
+
+ALTER TABLE `newsroom` CHANGE `link` `link` VARCHAR(510) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL;
+ALTER TABLE `newsroom` ADD `bannerImage` INT NULL AFTER `pinImage`;
+ALTER TABLE `newsroom` ADD `date` DATE NULL DEFAULT CURRENT_TIMESTAMP AFTER `link`;
+ALTER TABLE `blogs` ADD `date` DATE NULL DEFAULT CURRENT_TIMESTAMP AFTER `isActive`;
+
+22/March/2025
+
+ALTER TABLE `contact` CHANGE `message` `message` TEXT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL;
+ALTER TABLE `contact` ADD `enquiry` VARCHAR(255) NOT NULL DEFAULT 'Contact' AFTER `message`;
+ALTER TABLE `contact` CHANGE `email` `email` VARCHAR(510) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL;

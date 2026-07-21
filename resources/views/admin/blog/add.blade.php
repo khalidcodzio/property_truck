@@ -1,0 +1,331 @@
+@extends('admin.vwAdminMaster')
+
+@section('content')
+
+<style type="text/css">
+
+    .highlight {
+        padding: unset !important;
+    }
+
+    .border {
+        padding: 10px;
+    }
+
+    .section-row {
+        border: 1px solid gray;
+        border-radius: 10px;
+        padding: 2rem 1rem;
+        width: 98%;
+        margin: auto;
+    }
+
+    main {
+      position: relative;
+      width: 100%;
+      min-height: 100vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #sortable {
+      position: relative;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: left;
+      width: 80%;
+      height: 200px;
+/*      margin: 0 10%;*/
+    }
+    #sortable .draggable {
+      width: 200px;
+      height: 200px;
+      cursor: grab;
+      display: flex;
+      align-items: center;
+      justify-content: left;
+      font-size: 72px;
+      margin: 0 5px;
+      color: #fff;
+    }
+    #sortable .black {
+      background: black;
+    }
+</style>
+
+<!--begin::Content-->
+<div id="kt_app_content" class="app-content  flex-column-fluid " >
+    <div id="kt_app_content_container" class="app-container container-fluid ">
+
+        <div class="card mb-5 mb-xl-10">
+            <div class="card-header border-0 cursor-pointer">
+                
+                <div class="card-title m-0">
+                    <h3 class="fw-bold m-0">Add Blog</h3>
+                </div>
+
+                <div class="card-title">
+                    <a href="{{ route('adminBlog') }}" class="btn btn-primary">Back</a>
+                </div>
+
+            </div>
+            
+            <div id="kt_account_settings_profile_details" class="collapse show">                
+                <form id="kt_form" class="form" action="{{ route('adminDoAddBlog') }}">
+                    <div class="card-body border-top p-9">
+
+                        <div class="row mb-6">
+                                
+                            <div class="col-lg-6">
+                                <label class="col-form-label fw-semibold fs-6 required">Category</label>
+                                <select class="form-select mb-2" name="category" data-control="select2" data-hide-search="true" data-placeholder="Select Category">
+                                    <option value="">Select Category</option>
+                                    @if(!empty($categoryList))
+                                    @foreach($categoryList as $category)
+                                    <option value="{{ $category->id }}">{{ $category->title }}</option>
+                                    @endforeach
+                                    @endif
+                                </select>
+                                <span id="categoryErr" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-lg-6">                    
+                                <label class="col-form-label fw-semibold fs-6 required">Title</label>
+                                <input onkeyup="generateSlug(this, '#slug')" type="text" name="title" class="form-control form-control-lg form-control-solid mb-3 mb-lg-0" placeholder="Title" value="">
+                                <span id="titleErr" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-lg-6">                    
+                                <label class="col-form-label fw-semibold fs-6 required">Slug</label>
+                                <input id="slug" type="text" name="slug" class="form-control form-control-lg form-control-solid mb-3 mb-lg-0" placeholder="Slug" value="">
+                                <span id="slugErr" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-lg-6">                    
+                                <label class="col-form-label fw-semibold fs-6 required">Author</label>
+                                <input id="author" type="text" name="author" class="form-control form-control-lg form-control-solid mb-3 mb-lg-0" placeholder="Author" value="">
+                                <span id="authorErr" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-lg-12">                    
+                                <label class="col-form-label fw-semibold fs-6 required">Short Description</label>
+                                <textarea id="shortDescription" name="shortDescription" class="form-control form-control-lg form-control-solid mb-3 mb-lg-0" placeholder="Short Description"></textarea>
+                                <span id="shortDescriptionErr" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-lg-12">                    
+                                <label class="col-form-label fw-semibold fs-6 required">Description</label>
+                                <textarea data-editor="true" data-height="200" id="description" name="description" class="form-control form-control-lg form-control-solid mb-3 mb-lg-0" placeholder="Description"></textarea>
+                                <span id="descriptionErr" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-lg-4">                    
+                                <label class="col-form-label fw-semibold fs-6 required">Status</label>
+                                <select class="form-select mb-2" name="status" data-control="select2" data-hide-search="true" data-placeholder="Select Status">
+                                    <option value="">Select Status</option>
+                                    <option selected value="1">Active</option>
+                                    <option value="0">Inactive</option>
+                                </select>
+                                <span id="statusErr" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-lg-4">                        
+                                <label class="col-form-label fw-semibold fs-6 required">Date</label>
+                                <input type="date" id="date" name="date" class="form-control form-control-lg form-control-solid mb-3 mb-lg-0" placeholder="Date" />
+                                <span id="dateErr" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-lg-4">                    
+                                <label class="col-form-label fw-semibold required fs-6">Thumbnail Image (240*236)</label>
+                                <div class="">
+                                    <div class="image-input image-input-outline" data-kt-image-input="true" style="background-image: url('../public/backend/media/svg/avatars/blank.svg')">
+                                        <div id="thumbnailImgDisplay" class="image-input-wrapper w-125px h-125px" style="background-image: url('{{ asset('public/backend/media/svg/avatars/blank.svg') }}')"></div>
+                                        
+                                        <label class="btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow" data-kt-image-input-action="change" data-bs-toggle="modal" data-bs-target="#kt_app_engage_prebuilts_modal" title="Change Thumbnail Image" onclick="loadMedia({addMediaBtn: true, multiple: false, mediaType: ['png', 'jpg', 'jpeg'], field: '#thumbnailImg'})">
+                                            <i class="ki-outline ki-pencil fs-7"></i>
+                                        </label>
+
+                                        <span class="btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow" data-kt-image-input-action="cancel" data-bs-toggle="tooltip" title="Cancel Thumbnail Image">
+                                            <i class="ki-outline ki-cross fs-2"></i>                            
+                                        </span>
+
+                                        <span style="display:none;" id="thumbnailImgRemoveBtn" onclick="removeMedia({field: '#thumbnailImg', multiple: false})" class="remove-image-btn btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow" data-kt-image-input-action="remove" data-bs-toggle="tooltip" title="Remove Thumbnail Image">
+                                            <i class="ki-outline ki-cross fs-2"></i>                            
+                                        </span>
+
+                                        <input type="hidden" name="thumbnailImg" id="thumbnailImg" value="">
+                                    </div>
+                                    <div class="form-text">Allowed file types:  png, jpg, jpeg.</div>
+                                    <span id="thumbnailImgErr" class="text-danger"></span>
+                                </div>  
+                            </div>
+
+                            <h2 class="mt-5 text-center">Meta Data</h2>
+
+                            <div class="row section-row">
+
+                                <div class="col-lg-6">                        
+                                    <label class="col-form-label fw-semibold fs-6 required">Meta Robots</label>
+                                    <input type="text" name="metaRobots" class="form-control form-control-lg form-control-solid mb-3 mb-lg-0" placeholder="Meta Robots" value="{{ $metaData->metaRobots ?? 'index, follow' }}">
+                                    <span id="metaRobotsErr" class="text-danger"></span>
+                                </div>
+
+                                <div class="col-lg-6">                        
+                                    <label class="col-form-label fw-semibold fs-6 required">Meta Title</label>
+                                    <input type="text" name="metaTitle" class="form-control form-control-lg form-control-solid mb-3 mb-lg-0" placeholder="Meta Title" value="{{ $metaData->metaTitle ?? null }}">
+                                    <span id="metaTitleErr" class="text-danger"></span>
+                                </div>
+
+                                <div class="col-lg-12">                        
+                                    <label class="col-form-label fw-semibold fs-6">Meta Description</label>
+                                    <textarea rows="2" type="text" name="metaDescription" class="form-control form-control-lg form-control-solid mb-3 mb-lg-0" placeholder="Meta Description">{{ $metaData->metaDescription ?? null }}</textarea>
+                                    <span id="metaDescriptionErr" class="text-danger"></span>
+                                </div>
+
+                                <div class="col-lg-6">                        
+                                    <label class="col-form-label fw-semibold fs-6">Canonical Url</label>
+                                    <input type="text" name="canonicalUrl" class="form-control form-control-lg form-control-solid mb-3 mb-lg-0" placeholder="Canonical Url" value="{{ $metaData->canonicalUrl ?? null }}">
+                                    <span id="canonicalUrlErr" class="text-danger"></span>
+                                </div>
+
+                                <div class="col-lg-6">                        
+                                    <label class="col-form-label fw-semibold fs-6">Og Title</label>
+                                    <input type="text" name="ogTitle" class="form-control form-control-lg form-control-solid mb-3 mb-lg-0" placeholder="Og Title" value="{{ $metaData->ogTitle ?? null }}">
+                                    <span id="ogTitleErr" class="text-danger"></span>
+                                </div>
+
+                                <div class="col-lg-12">                        
+                                    <label class="col-form-label fw-semibold fs-6">Og Description</label>
+                                    <textarea rows="2" type="text" name="ogDescription" class="form-control form-control-lg form-control-solid mb-3 mb-lg-0" placeholder="Og Description">{{ $metaData->ogDescription ?? null }}</textarea>
+                                    <span id="ogDescriptionErr" class="text-danger"></span>
+                                </div>
+
+                                <div class="col-lg-6">                        
+                                    <label class="col-form-label fw-semibold fs-6">Og Url</label>
+                                    <input type="text" name="ogUrl" class="form-control form-control-lg form-control-solid mb-3 mb-lg-0" placeholder="Og Url" value="{{ $metaData->ogUrl ?? null }}">
+                                    <span id="ogUrlErr" class="text-danger"></span>
+                                </div>
+
+                                <div class="col-lg-6">                        
+                                    <label class="col-form-label fw-semibold fs-6">Twitter Title</label>
+                                    <input type="text" name="twitterTitle" class="form-control form-control-lg form-control-solid mb-3 mb-lg-0" placeholder="Twitter Title" value="{{ $metaData->twitterTitle ?? null }}">
+                                    <span id="twitterTitleErr" class="text-danger"></span>
+                                </div>
+
+                                <div class="col-lg-12">                        
+                                    <label class="col-form-label fw-semibold fs-6">Twitter Description</label>
+                                    <textarea rows="2" type="text" name="twitterDescription" class="form-control form-control-lg form-control-solid mb-3 mb-lg-0" placeholder="Twitter Description">{{ $metaData->twitterDescription ?? null }}</textarea>
+                                    <span id="twitterDescriptionErr" class="text-danger"></span>
+                                </div>
+
+                                <div class="col-lg-12">                        
+                                    <label class="col-form-label fw-semibold fs-6">Schema Data</label>
+                                    <textarea rows="6" type="text" name="schemaData" class="form-control form-control-lg form-control-solid mb-3 mb-lg-0" placeholder="Schema Data">{{ $metaData->schemaData ?? null }}</textarea>
+                                    <span id="schemaDataErr" class="text-danger"></span>
+                                </div>
+                                
+                                <div class="col-lg-2">                        
+                                    <label class="col-form-label fw-semibold fs-6">Og Image</label>
+                                    <div>
+                                        <div class="image-input image-input-outline" data-kt-image-input="true" style="background-image: url('../public/backend/media/svg/avatars/blank.svg')">
+                                            <div id="ogImageDisplay" class="image-input-wrapper w-125px h-125px"
+                                                @if(isset($metaData->ogImage))
+                                                    style="background-image: url('{{ getImg($metaData->ogImage) }}')"
+                                                @else
+                                                    style="background-image: url('{{ asset('public/backend/media/svg/avatars/blank.svg') }}')"
+                                                @endif>
+                                            </div>
+                                            
+                                            <label class="btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow" data-kt-image-input-action="change" data-bs-toggle="modal" data-bs-target="#kt_app_engage_prebuilts_modal" title="Change og image" onclick="loadMedia({addMediaBtn: true, multiple: false, mediaType: ['png', 'jpg', 'jpeg'], field: '#ogImage'})">
+                                                <i class="ki-outline ki-pencil fs-7"></i>
+                                            </label>
+
+                                            <span class="btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow" data-kt-image-input-action="cancel" data-bs-toggle="tooltip" title="Cancel og image">
+                                                <i class="ki-outline ki-cross fs-2"></i>                            
+                                            </span>
+
+                                            <span style="{{ !isset($metaData->ogImage)? 'display:none':'' }}" id="ogImageRemoveBtn" onclick="removeMedia({field: '#ogImage', multiple: false})" class="btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow" data-kt-image-input-action="remove" data-bs-toggle="tooltip" title="Remove og image">
+                                                <i class="ki-outline ki-cross fs-2"></i>                            
+                                            </span>
+
+                                            <input type="hidden" name="ogImage" id="ogImage" value="{{ $metaData->ogImage ?? null }}">
+                                        </div>
+                                        <div class="form-text">Allowed file types:  png, jpg, jpeg.</div>
+                                        <span id="ogImageErr" class="text-danger"></span>
+                                    </div>
+                                </div>
+
+                                <div class="col-lg-2">                        
+                                    <label class="col-form-label fw-semibold fs-6">Twitter Image</label>
+                                    <div>
+                                        <div class="image-input image-input-outline" data-kt-image-input="true" style="background-image: url('../public/backend/media/svg/avatars/blank.svg')">
+                                            <div id="twitterImageDisplay" class="image-input-wrapper w-125px h-125px"
+                                                @if(isset($metaData->twitterImage))
+                                                    style="background-image: url('{{ getImg($metaData->twitterImage) }}')"
+                                                @else
+                                                    style="background-image: url('{{ asset('public/backend/media/svg/avatars/blank.svg') }}')"
+                                                @endif>
+                                            </div>
+                                            
+                                            <label class="btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow" data-kt-image-input-action="change" data-bs-toggle="modal" data-bs-target="#kt_app_engage_prebuilts_modal" title="Change twitter image" onclick="loadMedia({addMediaBtn: true, multiple: false, mediaType: ['png', 'jpg', 'jpeg'], field: '#twitterImage'})">
+                                                <i class="ki-outline ki-pencil fs-7"></i>
+                                            </label>
+
+                                            <span class="btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow" data-kt-image-input-action="cancel" data-bs-toggle="tooltip" title="Cancel twitter image">
+                                                <i class="ki-outline ki-cross fs-2"></i>                            
+                                            </span>
+
+                                            <span style="{{ !isset($metaData->twitterImage)? 'display:none':'' }}" id="twitterImageRemoveBtn" onclick="removeMedia({field: '#twitterImage', multiple: false})" class="btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow" data-kt-image-input-action="remove" data-bs-toggle="tooltip" title="Remove twitter image">
+                                                <i class="ki-outline ki-cross fs-2"></i>                            
+                                            </span>
+
+                                            <input type="hidden" name="twitterImage" id="twitterImage" value="{{ $metaData->twitterImage ?? null }}">
+                                        </div>
+                                        <div class="form-text">Allowed file types:  png, jpg, jpeg.</div>
+                                        <span id="twitterImageErr" class="text-danger"></span>
+                                    </div>
+                                </div>
+
+                                <input type="hidden" name="module" value="blog">
+                                <input type="hidden" name="contentId" value="">
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="d-flex justify-content-end py-6 px-9">
+                        <button type="submit" class="btn btn-primary" id="kt_form_submit">
+                            <span class="indicator-label">Submit</span>
+                            <span class="indicator-progress">
+                                Please wait...    
+                                <span class="spinner-border spinner-border-sm align-middle ms-2"></span>
+                            </span>
+                        </button>
+                    </div>            
+                </form>
+            </div>
+        </div>
+
+    </div>
+</div>
+    
+    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.12.1/jquery-ui.min.js"></script>
+
+    <!--begin::Custom Javascript(used for this page only)-->
+    <script type="text/javascript">
+        dataUrl = '{{ route("getAdminBlog") }}';
+        defImage = '{{ asset("public/backend/media/svg/avatars/blank.svg") }}';
+          
+        @if($editor)
+            //ckeditor_initialize('', false);
+            createCkeditor();
+        @endif
+    </script>
+    <script src="{{ asset('public/backend/js/admin/blog.js') }}?v={{ env('ASSET_VERSION') }}"></script>
+
+@endsection
